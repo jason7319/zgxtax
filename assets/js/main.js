@@ -60,9 +60,10 @@
       body: new FormData(f),
       headers: { 'Accept': 'application/json' }
     }).then(function (r) {
-      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, data: d }; });
     }).then(function (res) {
-      if (!res.ok) throw new Error(res.data && res.data.message ? res.data.message : '提交失败');
+      var success = String(res.data && res.data.success) === 'true';
+      if (!success) throw new Error(res.data && res.data.message ? res.data.message : '提交失败');
       if (msg) { msg.textContent = '提交成功，我们会尽快与您联系！'; msg.style.color = '#1f8a4c'; }
       f.reset();
     }).catch(function (err) {
