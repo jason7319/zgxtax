@@ -38,27 +38,34 @@
     <div class="c-card"><h4>📍 注册地址</h4><p>广州市黄埔区瑞和路125号百富成广场A2栋15层1507房</p></div>
     <div class="c-card"><h4>🏢 关联机构</h4><p>广州和之信会计师事务所（普通合伙）<br>广州市汇信德财务管理有限公司<br><span style="font-size:12px;color:#9aa6b3;">三所协同：税务 · 审计 · 记账</span></p></div>
   </div>
+  <form id="msgForm" data-email="765062011@qq.com" action="https://formsubmit.co/765062011@qq.com" method="POST">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_subject" value="官网咨询留言｜中京国信">
+    <input type="hidden" name="_replyto" id="replyto" value="">
+    <input type="hidden" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <div class="form-row" id="form">
-      <div><label>联系电话 *</label><input required name="tel" placeholder="手机号"></div>
-      <div><label>邮箱</label><input name="mail" placeholder="邮箱地址"></div>
+      <div><label>联系电话 *</label><input required name="联系电话" placeholder="手机号"></div>
+      <div><label>邮箱</label><input name="邮箱" placeholder="邮箱地址"></div>
     </div>
     <div class="form-row">
       <div><label>咨询事项</label>
-        <select name="type" style="width:100%;padding:9px 11px;border:1px solid #e3e8ee">
+        <select name="咨询事项" style="width:100%;padding:9px 11px;border:1px solid #e3e8ee">
           <option>常年税务顾问</option><option>纳税筹划</option><option>审计与鉴证</option>
           <option>代理记账报税</option><option>工商与登记</option><option>其他</option>
         </select>
       </div>
       <div><label>企业规模</label>
-        <select name="scale" style="width:100%;padding:9px 11px;border:1px solid #e3e8ee">
+        <select name="企业规模" style="width:100%;padding:9px 11px;border:1px solid #e3e8ee">
           <option>小微（500万以下）</option><option>中小（500万-5000万）</option>
           <option>中型（5000万-2亿）</option><option>较大（2亿以上）</option>
         </select>
       </div>
     </div>
     <div class="form-row"><div><label>问题简述 *</label>
-      <textarea required name="desc" rows="5" placeholder="请简要说明目前遇到的财税问题或需要的服务，例如：需要做高新认定专项审计，近三年研发费用未单独归集……"></textarea></div></div>
-    <button class="btn btn-navy" type="submit">提交留言</button>
+      <textarea required name="问题简述" rows="5" placeholder="请简要说明目前遇到的财税问题或需要的服务，例如：需要做高新认定专项审计，近三年研发费用未单独归集……"></textarea></div></div>
+    <button class="btn btn-navy" type="submit" id="submitBtn">提交留言</button>
+    <span id="formMsg" style="font-size:13px;margin-left:10px;"></span>
     <span style="font-size:12px;color:#9aa6b3;margin-left:10px;">提交即表示同意我们通过以上联系方式与您沟通。</span>
   </form>
   </div>

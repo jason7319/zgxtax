@@ -35,11 +35,43 @@
   });
   if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  // 简单表单提示
+  // 在线留言：通过 FormSubmit 异步转发到指定邮箱
   var f = document.querySelector('#msgForm');
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
-    alert('提交成功！我们会尽快与您联系。\n（演示页面，实际部署时需对接后端接口）');
-    f.reset();
+    var btn = document.querySelector('#submitBtn');
+    var msg = document.querySelector('#formMsg');
+    var email = (f.getAttribute('data-email') || '').trim();
+    var replyto = f.querySelector('#replyto');
+    var mailInput = f.querySelector('input[name="邮箱"]');
+
+    if (!email) {
+      if (msg) { msg.textContent = '收件邮箱未配置'; msg.style.color = '#c0392b'; }
+      return;
+    }
+    // 把访客邮箱设为回信地址，方便直接回复
+    if (replyto) replyto.value = (mailInput && mailInput.value.trim()) || '未填写';
+
+    if (btn) { btn.disabled = true; btn.textContent = '提交中…'; }
+    if (msg) { msg.textContent = ''; }
+
+    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+      method: 'POST',
+      body: new FormData(f),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.data && res.data.message ? res.data.message : '提交失败');
+      if (msg) { msg.textContent = '提交成功，我们会尽快与您联系！'; msg.style.color = '#1f8a4c'; }
+      f.reset();
+    }).catch(function (err) {
+      if (msg) {
+        msg.textContent = '提交失败：' + (err.message || '网络异常') + '，请稍后重试或直接致电 181 3878 5176。';
+        msg.style.color = '#c0392b';
+      }
+    }).finally(function () {
+      if (btn) { btn.disabled = false; btn.textContent = '提交留言'; }
+    });
   });
 })();
